@@ -7,6 +7,8 @@ import Destinations from "../pages/Destinations";
 import Packages from "../pages/Packages";
 import PackageDetails from "../pages/PackageDetails";
 import PackageManagement from "../pages/PackageManagement";
+import Bookings from "../pages/Bookings";
+import ProtectedRoute from "../components/ProtectedRoute";
 
 const router = createBrowserRouter([
   {
@@ -36,6 +38,14 @@ const router = createBrowserRouter([
   {
     path: "/packages/manage",
     element: <PackageManagement />,
+  },
+  {
+    path: "/bookings",
+    element: (
+      <ProtectedRoute>
+        <Bookings />
+      </ProtectedRoute>
+    ),
   },
 ]);
 

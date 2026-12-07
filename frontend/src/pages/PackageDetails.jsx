@@ -70,6 +70,12 @@ function PackageDetails() {
         <Link to="/packages" className="destinations-home-link">
           Back to Packages
         </Link>
+        <Link
+          to={`/bookings?packageId=${encodeURIComponent(id)}`}
+          className="destinations-home-link"
+        >
+          Book this package
+        </Link>
       </header>
 
       <section className="destinations-intro">

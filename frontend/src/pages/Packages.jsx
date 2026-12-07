@@ -246,6 +246,9 @@ function Packages() {
           TravelDesk
         </Link>
         <nav className="package-page-nav">
+          <Link to="/bookings" className="destinations-home-link">
+            My bookings
+          </Link>
           <Link to="/packages/manage" className="destinations-home-link">
             Manage packages
           </Link>
