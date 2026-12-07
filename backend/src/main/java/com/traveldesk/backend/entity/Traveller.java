@@ -8,6 +8,8 @@ import lombok.NoArgsConstructor;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.traveldesk.backend.enums.TravellerGender;
+
 @Entity
 @Table(name = "travellers")
 @Getter
@@ -34,6 +36,10 @@ public class Traveller {
 
     @Column(name = "passport_number", length = 50)
     private String passportNumber;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gender", length = 30)
+    private TravellerGender gender;
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

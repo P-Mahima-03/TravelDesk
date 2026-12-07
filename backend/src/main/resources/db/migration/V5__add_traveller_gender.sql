@@ -1,0 +1,2 @@
+ALTER TABLE travellers
+    ADD COLUMN gender VARCHAR(30) NULL;
