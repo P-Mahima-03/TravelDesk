@@ -8,8 +8,9 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { cancelBooking, createBooking, getBookings } from "../services/bookingService";
-import { getCurrentUser, getPackages } from "../services/packageService";
+import { getCurrentUser, getPackage, getPackages } from "../services/packageService";
 import { getBookingTravellers } from "../services/travellerService";
+import { getItineraryEntries } from "../services/itineraryService";
 import Bookings from "./Bookings";
 
 vi.mock("../services/bookingService", () => ({
@@ -19,8 +20,16 @@ vi.mock("../services/bookingService", () => ({
 }));
 
 vi.mock("../services/packageService", () => ({
+  getPackage: vi.fn(),
   getCurrentUser: vi.fn(),
   getPackages: vi.fn(),
+}));
+
+vi.mock("../services/itineraryService", () => ({
+  createItineraryEntry: vi.fn(),
+  deleteItineraryEntry: vi.fn(),
+  getItineraryEntries: vi.fn(),
+  updateItineraryEntry: vi.fn(),
 }));
 
 vi.mock("../services/travellerService", () => ({
@@ -170,6 +179,8 @@ describe("Bookings", () => {
     getCurrentUser.mockResolvedValue({ role: "TRAVEL_AGENT" });
     getBookings.mockResolvedValue([booking]);
     getBookingTravellers.mockResolvedValue([]);
+    getItineraryEntries.mockResolvedValue([]);
+    getPackage.mockResolvedValue({ durationDays: 5 });
     renderBookings();
 
     expect(await screen.findByText("TD-ABC123")).toBeInTheDocument();
@@ -187,6 +198,10 @@ describe("Bookings", () => {
       name: "Manage traveller details",
     }));
     expect(await screen.findByRole("button", { name: "Add traveller" }))
+      .toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Manage itinerary" }));
+    expect(await screen.findByRole("button", { name: "Add itinerary entry" }))
       .toBeInTheDocument();
   });
 });
