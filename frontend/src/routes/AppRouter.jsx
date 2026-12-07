@@ -11,6 +11,7 @@ import Bookings from "../pages/Bookings";
 import AdminReviewManagement from "../components/AdminReviewManagement";
 import ProtectedRoute from "../components/ProtectedRoute";
 import AdminDashboard from "../pages/AdminDashboard";
+import SupportTicketManagement from "../components/SupportTicketManagement";
 
 const router = createBrowserRouter([
   {
@@ -65,6 +66,13 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
-]);
+  {
+    path: "/support/tickets",
+    element: (
+      <ProtectedRoute>
+        <SupportTicketManagement />
+      </ProtectedRoute>
+    ),
+  },]);
 
 export default router;
