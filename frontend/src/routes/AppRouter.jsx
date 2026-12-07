@@ -10,6 +10,7 @@ import PackageManagement from "../pages/PackageManagement";
 import Bookings from "../pages/Bookings";
 import AdminReviewManagement from "../components/AdminReviewManagement";
 import ProtectedRoute from "../components/ProtectedRoute";
+import AdminDashboard from "../pages/AdminDashboard";
 
 const router = createBrowserRouter([
   {
@@ -48,6 +49,14 @@ const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
+  {
+  path: "/admin/dashboard",
+  element: (
+    <ProtectedRoute>
+      <AdminDashboard />
+    </ProtectedRoute>
+  ),
+},
   {
     path: "/reviews/manage",
     element: (
