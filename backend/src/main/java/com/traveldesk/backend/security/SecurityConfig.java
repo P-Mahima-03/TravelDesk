@@ -73,6 +73,7 @@ public class SecurityConfig {
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/destinations", "/api/destinations/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/packages", "/api/packages/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/reviews", "/api/reviews/*").permitAll()
                 .requestMatchers(
                     "/api/auth/login",
                     "/api/auth/register",
