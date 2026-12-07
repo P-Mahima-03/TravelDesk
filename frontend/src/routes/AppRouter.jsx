@@ -8,6 +8,7 @@ import Packages from "../pages/Packages";
 import PackageDetails from "../pages/PackageDetails";
 import PackageManagement from "../pages/PackageManagement";
 import Bookings from "../pages/Bookings";
+import AdminReviewManagement from "../components/AdminReviewManagement";
 import ProtectedRoute from "../components/ProtectedRoute";
 
 const router = createBrowserRouter([
@@ -44,6 +45,14 @@ const router = createBrowserRouter([
     element: (
       <ProtectedRoute>
         <Bookings />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "/reviews/manage",
+    element: (
+      <ProtectedRoute>
+        <AdminReviewManagement />
       </ProtectedRoute>
     ),
   },

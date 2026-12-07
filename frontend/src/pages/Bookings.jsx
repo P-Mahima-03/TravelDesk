@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import CustomerReviewManagement from "../components/CustomerReviewManagement";
 import ItineraryManagement from "../components/ItineraryManagement";
 import PaymentManagement from "../components/PaymentManagement";
 import TravellerManagement from "../components/TravellerManagement";
@@ -7,6 +8,7 @@ import { cancelBooking, createBooking, getBookings } from "../services/bookingSe
 import { getCurrentUser, getPackages } from "../services/packageService";
 import "../styles/Bookings.css";
 import "../styles/Destinations.css";
+import "../styles/ReviewManagement.css";
 
 const customerStatusesThatCanBeCancelled = new Set(["PENDING", "CONFIRMED"]);
 
@@ -185,6 +187,11 @@ function Bookings() {
       <header className="destinations-header">
         <Link to="/" className="destinations-brand">TravelDesk</Link>
         <nav className="package-page-nav">
+          {role === "ADMIN" && (
+            <Link to="/reviews/manage" className="destinations-home-link">
+              Review moderation
+            </Link>
+          )}
           <Link to="/packages" className="destinations-home-link">
             Explore packages
           </Link>
@@ -432,6 +439,9 @@ function Bookings() {
               </div>
             )}
           </section>
+          {isCustomer && (
+            <CustomerReviewManagement bookings={bookings} packages={packages} />
+          )}
         </>
       )}
     </main>
