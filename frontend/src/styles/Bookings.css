@@ -201,6 +201,236 @@
   margin-top: 16px;
 }
 
+.traveller-management {
+  min-width: 240px;
+}
+
+.traveller-management-toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.traveller-capacity-count {
+  margin: 0;
+  color: #59645e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.traveller-toggle-button,
+.traveller-edit-button,
+.traveller-add-button,
+.traveller-retry-button {
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid #dfe4df;
+  border-radius: 4px;
+  background: #fff;
+  color: #17483d;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.traveller-toggle-button:hover,
+.traveller-edit-button:hover,
+.traveller-add-button:hover,
+.traveller-retry-button:hover {
+  background: #f4f6f2;
+}
+
+.traveller-load-error {
+  margin-top: 10px;
+  color: #963b31;
+  font-size: 12px;
+}
+
+.traveller-load-error p {
+  margin: 0 0 8px;
+}
+
+.traveller-retry-button {
+  border-color: #ead9d5;
+  color: #963b31;
+}
+
+.traveller-details-panel {
+  margin-top: 14px;
+  padding: 18px;
+  border: 1px solid #e8ebe6;
+  border-radius: 4px;
+  background: #fbfcfa;
+}
+
+.traveller-details-panel[hidden] {
+  display: none;
+}
+
+.traveller-details-panel h3,
+.traveller-form h4 {
+  margin: 0 0 14px;
+  color: #193c33;
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.traveller-panel-state,
+.traveller-capacity-note,
+.traveller-feedback,
+.traveller-form-error {
+  margin: 0 0 12px;
+  color: #59645e;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.traveller-list {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.traveller-card {
+  padding: 14px;
+  border: 1px solid #e8ebe6;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.traveller-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 12px;
+}
+
+.traveller-facts dt {
+  color: #77817b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.traveller-facts dd {
+  margin: 4px 0 0;
+  color: #202b35;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.traveller-edit-button,
+.traveller-add-button {
+  border-color: #17483d;
+  background: #17483d;
+  color: #fff;
+}
+
+.traveller-edit-button:hover,
+.traveller-add-button:hover {
+  background: #246454;
+}
+
+.traveller-capacity-note {
+  margin: 12px 0 0;
+  color: #815c29;
+}
+
+.traveller-feedback {
+  color: #17483d;
+  font-weight: 700;
+}
+
+.traveller-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #e8ebe6;
+}
+
+.traveller-form h4,
+.traveller-form-error {
+  grid-column: 1 / -1;
+}
+
+.traveller-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #39443f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.traveller-form input,
+.traveller-form select {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px solid #dfe4df;
+  border-radius: 4px;
+  background: #fff;
+  color: #202b35;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.traveller-form input:focus,
+.traveller-form select:focus {
+  border-color: #17483d;
+  outline: 2px solid #17483d;
+  outline-offset: 1px;
+}
+
+.traveller-form-error {
+  margin: 0;
+  color: #963b31;
+}
+
+.traveller-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.traveller-form-actions button {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: #17483d;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.traveller-form-actions button:hover {
+  background: #246454;
+}
+
+.traveller-form-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.traveller-form-actions .traveller-form-cancel {
+  border: 1px solid #dfe4df;
+  background: #fff;
+  color: #39443f;
+}
+
+.traveller-form-actions .traveller-form-cancel:hover {
+  background: #f4f6f2;
+}
+
 @media (max-width: 1000px) {
   .booking-form {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -256,6 +486,16 @@
     display: block;
     margin-bottom: 5px;
   }
+
+  .booking-table td[data-label="Traveller details"] {
+    display: block;
+    text-align: left;
+  }
+
+  .booking-table td[data-label="Traveller details"]::before {
+    display: block;
+    margin-bottom: 8px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -268,6 +508,17 @@
 
   .booking-form {
     grid-template-columns: 1fr;
+  }
+
+  .traveller-facts,
+  .traveller-form {
+    grid-template-columns: 1fr;
+  }
+
+  .traveller-form h4,
+  .traveller-form-error,
+  .traveller-form-actions {
+    grid-column: auto;
   }
 
   .booking-message {

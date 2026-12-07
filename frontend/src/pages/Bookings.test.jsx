@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { cancelBooking, createBooking, getBookings } from "../services/bookingService";
 import { getCurrentUser, getPackages } from "../services/packageService";
+import { getBookingTravellers } from "../services/travellerService";
 import Bookings from "./Bookings";
 
 vi.mock("../services/bookingService", () => ({
@@ -20,6 +21,12 @@ vi.mock("../services/bookingService", () => ({
 vi.mock("../services/packageService", () => ({
   getCurrentUser: vi.fn(),
   getPackages: vi.fn(),
+}));
+
+vi.mock("../services/travellerService", () => ({
+  createBookingTraveller: vi.fn(),
+  getBookingTravellers: vi.fn(),
+  updateBookingTraveller: vi.fn(),
 }));
 
 const travelPackage = {
@@ -63,6 +70,7 @@ describe("Bookings", () => {
     getCurrentUser.mockResolvedValue({ role: "CUSTOMER" });
     getBookings.mockResolvedValue(bookings);
     getPackages.mockResolvedValue([travelPackage]);
+    getBookingTravellers.mockResolvedValue([]);
   }
 
   it("shows loading state while the booking data is being fetched", () => {
@@ -86,6 +94,8 @@ describe("Bookings", () => {
     expect(screen.getByText("2", { selector: "td" })).toBeInTheDocument();
     expect(screen.getByText("$500.00")).toBeInTheDocument();
     expect(screen.getByText("PENDING")).toBeInTheDocument();
+    expect(await screen.findByText("0 of 2 traveller details"))
+      .toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Cancel booking" }));
 
@@ -159,9 +169,12 @@ describe("Bookings", () => {
   it("shows all bookings read-only for managers", async () => {
     getCurrentUser.mockResolvedValue({ role: "TRAVEL_AGENT" });
     getBookings.mockResolvedValue([booking]);
+    getBookingTravellers.mockResolvedValue([]);
     renderBookings();
 
     expect(await screen.findByText("TD-ABC123")).toBeInTheDocument();
+    expect(await screen.findByText("0 of 2 traveller details"))
+      .toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "All reservations" }))
       .toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cancel booking" }))
@@ -169,5 +182,11 @@ describe("Bookings", () => {
     expect(screen.queryByRole("heading", { name: "Book a travel package" }))
       .not.toBeInTheDocument();
     expect(getPackages).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", {
+      name: "Manage traveller details",
+    }));
+    expect(await screen.findByRole("button", { name: "Add traveller" }))
+      .toBeInTheDocument();
   });
 });
