@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import ApprovedReviewList from "../components/ApprovedReviewList";
 import { getPackage } from "../services/packageService";
 import "../styles/Destinations.css";
 import "../styles/PackageListing.css";
+import "../styles/ReviewManagement.css";
 
 function getErrorMessage(error) {
   const serverMessage = error?.response?.data?.message;
@@ -134,6 +136,7 @@ function PackageDetails() {
           </article>
         ) : null}
       </section>
+      {travelPackage && <ApprovedReviewList packageId={travelPackage.id} />}
     </main>
   );
 }

@@ -1,11 +1,16 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter, Route, Routes, useLocation } from "react-router-dom";
 import { getPackage } from "../services/packageService";
+import { getApprovedReviews } from "../services/reviewService";
 import PackageDetails from "./PackageDetails";
 
 vi.mock("../services/packageService", () => ({
   getPackage: vi.fn(),
+}));
+
+vi.mock("../services/reviewService", () => ({
+  getApprovedReviews: vi.fn(),
 }));
 
 const travelPackage = {
@@ -42,6 +47,10 @@ describe("PackageDetails", () => {
     vi.resetAllMocks();
   });
 
+  beforeEach(() => {
+    getApprovedReviews.mockResolvedValue([]);
+  });
+
   it("shows loading state while package details are fetched", () => {
     getPackage.mockReturnValue(new Promise(() => {}));
     renderPackageDetails();
@@ -67,6 +76,30 @@ describe("PackageDetails", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Back to Packages" }));
     expect(screen.getByText("Current route: /packages")).toBeInTheDocument();
+  });
+
+  it("shows package-scoped approved reviews independently of package details", async () => {
+    getPackage.mockResolvedValue(travelPackage);
+    getApprovedReviews.mockResolvedValue([{
+      id: 5,
+      packageId: 12,
+      packageTitle: "Coastal Escape",
+      destinationName: "Amalfi Coast",
+      rating: 5,
+      title: "A perfect getaway",
+      comment: "Every day was wonderful.",
+      createdAt: "2025-03-10T12:00:00",
+    }]);
+    renderPackageDetails();
+
+    expect(await screen.findByRole("heading", { name: "Coastal Escape" }))
+      .toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "A perfect getaway" }))
+      .toBeInTheDocument();
+    expect(getApprovedReviews).toHaveBeenCalledWith({
+      packageId: 12,
+      rating: "",
+    });
   });
 
   it("shows a not-found state for a missing package without retry", async () => {

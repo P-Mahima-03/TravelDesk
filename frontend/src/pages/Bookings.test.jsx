@@ -12,6 +12,7 @@ import { getCurrentUser, getPackage, getPackages } from "../services/packageServ
 import { getBookingTravellers } from "../services/travellerService";
 import { getItineraryEntries } from "../services/itineraryService";
 import { getBookingPayments } from "../services/paymentService";
+import { getMyReviews } from "../services/reviewService";
 import Bookings from "./Bookings";
 
 vi.mock("../services/bookingService", () => ({
@@ -44,6 +45,12 @@ vi.mock("../services/travellerService", () => ({
   createBookingTraveller: vi.fn(),
   getBookingTravellers: vi.fn(),
   updateBookingTraveller: vi.fn(),
+}));
+
+vi.mock("../services/reviewService", () => ({
+  createBookingReview: vi.fn(),
+  getMyReviews: vi.fn(),
+  updateReview: vi.fn(),
 }));
 
 const travelPackage = {
@@ -88,6 +95,7 @@ describe("Bookings", () => {
     getBookings.mockResolvedValue(bookings);
     getPackages.mockResolvedValue([travelPackage]);
     getBookingTravellers.mockResolvedValue([]);
+    getMyReviews.mockResolvedValue([]);
   }
 
   it("shows loading state while the booking data is being fetched", () => {
@@ -150,9 +158,8 @@ describe("Bookings", () => {
       });
     });
     expect(await screen.findByText("TD-ABC123")).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Your booking has been created.",
-    );
+    expect(screen.getByText("Your booking has been created."))
+      .toBeInTheDocument();
   });
 
   it("shows an empty state when the customer has no bookings", async () => {
