@@ -506,6 +506,16 @@
     display: block;
     margin-bottom: 8px;
   }
+
+  .booking-table td[data-label="Payments"] {
+    display: block;
+    text-align: left;
+  }
+
+  .booking-table td[data-label="Payments"]::before {
+    display: block;
+    margin-bottom: 8px;
+  }
 }
 
 @media (max-width: 600px) {

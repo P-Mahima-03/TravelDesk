@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import ItineraryManagement from "../components/ItineraryManagement";
+import PaymentManagement from "../components/PaymentManagement";
 import TravellerManagement from "../components/TravellerManagement";
 import { cancelBooking, createBooking, getBookings } from "../services/bookingService";
 import { getCurrentUser, getPackages } from "../services/packageService";
@@ -344,6 +345,7 @@ function Bookings() {
                       <th scope="col">Status</th>
                       <th scope="col">Traveller details</th>
                       <th scope="col">Itinerary</th>
+                      <th scope="col">Payments</th>
                       {isCustomer && <th scope="col">Actions</th>}
                     </tr>
                   </thead>
@@ -394,6 +396,12 @@ function Bookings() {
                             <ItineraryManagement
                               booking={booking}
                               canManage={canViewBookings}
+                            />
+                          </td>
+                          <td data-label="Payments">
+                            <PaymentManagement
+                              booking={booking}
+                              role={role}
                             />
                           </td>
                           {isCustomer && (

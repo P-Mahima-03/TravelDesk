@@ -11,6 +11,7 @@ import { cancelBooking, createBooking, getBookings } from "../services/bookingSe
 import { getCurrentUser, getPackage, getPackages } from "../services/packageService";
 import { getBookingTravellers } from "../services/travellerService";
 import { getItineraryEntries } from "../services/itineraryService";
+import { getBookingPayments } from "../services/paymentService";
 import Bookings from "./Bookings";
 
 vi.mock("../services/bookingService", () => ({
@@ -30,6 +31,13 @@ vi.mock("../services/itineraryService", () => ({
   deleteItineraryEntry: vi.fn(),
   getItineraryEntries: vi.fn(),
   updateItineraryEntry: vi.fn(),
+}));
+
+vi.mock("../services/paymentService", () => ({
+  createPaymentAttempt: vi.fn(),
+  getAllPayments: vi.fn(),
+  getBookingPayments: vi.fn(),
+  markPaymentFailed: vi.fn(),
 }));
 
 vi.mock("../services/travellerService", () => ({
@@ -180,6 +188,7 @@ describe("Bookings", () => {
     getBookings.mockResolvedValue([booking]);
     getBookingTravellers.mockResolvedValue([]);
     getItineraryEntries.mockResolvedValue([]);
+    getBookingPayments.mockResolvedValue([]);
     getPackage.mockResolvedValue({ durationDays: 5 });
     renderBookings();
 
@@ -202,6 +211,10 @@ describe("Bookings", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Manage itinerary" }));
     expect(await screen.findByRole("button", { name: "Add itinerary entry" }))
+      .toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Manage payments" }));
+    expect(await screen.findByText("No payment records for this booking."))
       .toBeInTheDocument();
   });
 });
