@@ -1,0 +1,2 @@
+import {groupDays} from './model';
+export default function DayList({items,onToggle,onRemove}){return <div>{Object.entries(groupDays(items)).map(([day,activities])=><section key={day}><h3>{day}</h3><ul>{activities.map(a=><li key={a.id}><label><input type="checkbox" checked={a.done} onChange={()=>onToggle(a.id)}/> {a.time} — {a.title}</label> {a.place} <button onClick={()=>onRemove(a.id)}>Remove</button></li>)}</ul></section>)}{!items.length&&<p>No activities planned.</p>}</div>;}
