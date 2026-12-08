@@ -1,0 +1,15 @@
+.companions-tool { display:grid; gap:16px; }
+.companions-tool .entry-form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:12px; padding:18px; border:1px solid #cbd9d5; border-radius:12px; }
+.companions-tool label { display:grid; gap:5px; font-weight:500; }
+.companions-tool input, .companions-tool select, .companions-tool textarea { width:100%; min-width:0; box-sizing:border-box; padding:9px; border:1px solid #aabdb7; border-radius:6px; background:white; color:#173b38; }
+.companions-tool textarea { min-height:100px; resize:vertical; }
+.companions-tool button { padding:9px 14px; border:1px solid #28645a; border-radius:6px; background:#28645a; color:white; cursor:pointer; align-self:end; }
+.companions-tool button:focus-visible { outline:3px solid #bd8b48; outline-offset:2px; }
+.companions-tool .entry-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:12px; }
+.companions-tool article { border:1px solid #cbd9d5; border-radius:12px; padding:16px; overflow-wrap:anywhere; }
+.companions-tool dd { margin:0 0 10px; white-space:pre-wrap; }
+.companions-tool dt { font-weight:600; }
+.companions-tool .entry-summary { background:#edf5f1; padding:12px; border-radius:10px; }
+.companions-tool .entry-summary div, .companions-tool .entry-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.companions-tool .entry-actions { margin-top:12px; }
+.companions-tool .entry-filters { display:flex; flex-wrap:wrap; gap:12px; }
