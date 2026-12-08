@@ -1,0 +1,1 @@
+.budget-tool form,.budget-summary {display:flex;flex-wrap:wrap;gap:12px;align-items:end}.budget-tool label {display:grid;gap:5px}.budget-tool li {display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-block:10px}.budget-summary p {background:#eef5f1;padding:12px;border-radius:8px}.budget-tool input,.budget-tool select,.budget-tool button {padding:8px;max-width:100%}

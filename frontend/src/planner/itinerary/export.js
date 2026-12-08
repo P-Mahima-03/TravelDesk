@@ -1,0 +1,2 @@
+import {ordered} from './model';
+export function downloadPlan(items){const text=ordered(items).map(a=>`${a.date} ${a.time} | ${a.title} | ${a.place} | ${a.done?'Done':'Pending'}`).join('\n');const url=URL.createObjectURL(new Blob([text],{type:'text/plain'}));const link=document.createElement('a');link.href=url;link.download='travel-itinerary.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
