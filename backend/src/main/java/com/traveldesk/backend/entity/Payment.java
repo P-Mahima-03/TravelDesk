@@ -34,13 +34,16 @@ public class Payment {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal amount;
 
-    @Enumerated(EnumType.STRING)
-@Column(name = "payment_status", nullable = false, length = 30)
-private PaymentStatus paymentStatus = PaymentStatus.PENDING;
+    @Column(nullable = false, length = 3, columnDefinition = "CHAR(3)")
+    private String currency = "USD";
 
-@Enumerated(EnumType.STRING)
-@Column(name = "payment_method", length = 50)
-private PaymentMethod paymentMethod;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_status", nullable = false, length = 30)
+    private PaymentStatus paymentStatus = PaymentStatus.PENDING;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_method", length = 50)
+    private PaymentMethod paymentMethod;
 
     @Column(name = "paid_at")
     private LocalDateTime paidAt;
