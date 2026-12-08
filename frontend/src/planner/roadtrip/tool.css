@@ -1,0 +1,7 @@
+.roadtrip-tool form {display:flex; flex-wrap:wrap; gap:16px; align-items:end; margin:20px 0;}
+.roadtrip-tool label {display:grid; gap:6px; flex:1 1 200px;}
+.roadtrip-tool input {padding:10px; border:1px solid #9cadaa; border-radius:6px; min-width:0;}
+.roadtrip-tool button {padding:10px 16px; border:1px solid #29635c; background:#29635c; color:white; border-radius:6px; cursor:pointer;}
+.roadtrip-tool dl {display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px;}
+.roadtrip-tool dl div {padding:16px; background:#edf5f2; color:#173b38; border-radius:8px;}
+.roadtrip-tool dd {margin:8px 0 0; font-size:1.35rem; font-weight:600; overflow-wrap:anywhere;}
