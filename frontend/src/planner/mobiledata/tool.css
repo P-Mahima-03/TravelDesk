@@ -1,0 +1,8 @@
+.mobiledata-tool .estimate-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;align-items:end}
+.mobiledata-tool label{display:grid;gap:6px;font-weight:600}
+.mobiledata-tool input{padding:10px;border:1px solid #a8bdb8;border-radius:6px;min-width:0;background: white;color:#173b38}
+.mobiledata-tool button{padding:10px 16px;border:0;border-radius:6px;background:#17665d;color:white;cursor:pointer}
+.mobiledata-tool button:focus-visible,.mobiledata-tool input:focus-visible{outline:3px solid #e7a94b;outline-offset:2px}
+.mobiledata-tool .estimate-results{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.mobiledata-tool .estimate-results div{padding:14px;background:#eef6f3;border-radius:8px;overflow-wrap:anywhere}
+.mobiledata-tool dd{margin:8px 0 0;font-size:1.2rem;font-weight:700}

@@ -1,0 +1,1 @@
+export function calculate(a,b){if(a<0||!Number.isInteger(b)||b<1||b>365)throw Error('Enter a nonnegative budget and 1–365 days.');const reserve=a*.15;return [['Emergency reserve',reserve.toFixed(2)],['Available spending',(a-reserve).toFixed(2)],['Daily allowance',((a-reserve)/b).toFixed(2)],['Weekly allowance (up to trip length)',((a-reserve)/b*Math.min(7,b)).toFixed(2)]];}

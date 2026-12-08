@@ -1,0 +1,1 @@
+export function calculate(a,b){if(a<=0||b<=0)throw Error('Distance and efficiency must be positive.');const litres=a/b;return [['Distance (km)',a],['Fuel required (litres)',litres.toFixed(2)],['Fuel with 10% reserve',(litres*1.1).toFixed(2)],['Consumption (L/100 km)',(100/b).toFixed(2)]];}

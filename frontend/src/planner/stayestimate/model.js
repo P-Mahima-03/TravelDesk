@@ -1,0 +1,1 @@
+export function calculate(a,b){if(!Number.isInteger(a)||a<1||a>365||b<0)throw Error('Enter 1–365 nights and a nonnegative rate.');return [['Base lodging cost',(a*b).toFixed(2)],['Illustrative 10% tax',(a*b*.1).toFixed(2)],['Estimated total',(a*b*1.1).toFixed(2)],['Average nightly total',(b*1.1).toFixed(2)]];}
