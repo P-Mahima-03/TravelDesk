@@ -12,6 +12,7 @@ import AdminReviewManagement from "../components/AdminReviewManagement";
 import ProtectedRoute from "../components/ProtectedRoute";
 import AdminDashboard from "../pages/AdminDashboard";
 import SupportTicketManagement from "../components/SupportTicketManagement";
+import UserProfile from "../pages/UserProfile";
 
 const router = createBrowserRouter([
   {
@@ -73,6 +74,15 @@ const router = createBrowserRouter([
         <SupportTicketManagement />
       </ProtectedRoute>
     ),
-  },]);
+  },
+  {
+    path: "/profile",
+    element: (
+      <ProtectedRoute>
+        <UserProfile />
+      </ProtectedRoute>
+    ),
+  },
+]);
 
 export default router;
