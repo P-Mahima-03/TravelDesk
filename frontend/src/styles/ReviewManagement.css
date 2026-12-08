@@ -1,0 +1,492 @@
+.customer-reviews-section,
+.review-management-content,
+.approved-reviews-section {
+  margin: 0 7% 36px;
+  padding: 28px;
+  border: 1px solid #e8ebe6;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.customer-reviews-section > h2,
+.approved-reviews-heading h2 {
+  margin: 0 0 8px;
+  color: #193c33;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.customer-reviews-intro {
+  margin: 0 0 22px;
+  color: #77817b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.customer-review-bookings,
+.approved-review-list,
+.admin-review-list {
+  display: grid;
+  gap: 16px;
+}
+
+.customer-review-booking,
+.approved-review-card,
+.admin-review-card {
+  padding: 20px;
+  border: 1px solid #e8ebe6;
+  border-radius: 4px;
+  background: #fbfcfa;
+}
+
+.customer-review-booking-heading,
+.admin-review-card-header,
+.approved-reviews-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.customer-review-booking-heading h3,
+.admin-review-card-header h2,
+.approved-review-card h3 {
+  margin: 0 0 7px;
+  color: #193c33;
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.customer-review-booking-heading p,
+.review-package-destination,
+.admin-review-package {
+  margin: 0 0 6px;
+  color: #77817b;
+  font-size: 12px;
+}
+
+.customer-review-booking-heading .review-package-destination,
+.admin-review-package {
+  color: #a07845;
+  font-weight: 700;
+}
+
+.review-status {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: #f3eee4;
+  color: #815c29;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.review-status--approved {
+  background: #e8f1e9;
+  color: #315c43;
+}
+
+.review-status--rejected {
+  background: #f8eae7;
+  color: #963b31;
+}
+
+.customer-review-content {
+  margin: 16px 0;
+  padding: 16px 0;
+  border-top: 1px solid #e8ebe6;
+  border-bottom: 1px solid #e8ebe6;
+}
+
+.customer-review-content h4 {
+  margin: 0 0 8px;
+  color: #193c33;
+  font-size: 16px;
+}
+
+.customer-review-content > p:not(.review-rating-display):not(.review-date),
+.admin-review-comment,
+.approved-review-comment {
+  margin: 0;
+  color: #59645e;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.review-rating-display {
+  margin: 0 0 8px;
+  color: #a07845;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.review-date,
+.approved-review-package {
+  margin: 12px 0 0;
+  color: #77817b;
+  font-size: 12px;
+}
+
+.review-eligibility-note,
+.review-state,
+.review-feedback {
+  margin: 12px 0 0;
+  color: #59645e;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.review-feedback {
+  color: #315c43;
+  font-weight: 700;
+}
+
+.review-state--error,
+.review-form-error {
+  color: #963b31;
+}
+
+.review-primary-button,
+.review-secondary-button {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #17483d;
+  border-radius: 4px;
+  background: #17483d;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.review-primary-button:hover {
+  background: #246454;
+}
+
+.review-secondary-button {
+  background: #fff;
+  color: #17483d;
+}
+
+.review-secondary-button:hover {
+  background: #f4f6f2;
+}
+
+.review-primary-button:disabled,
+.review-secondary-button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.review-form {
+  display: grid;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #e8ebe6;
+}
+
+.review-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #39443f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-form input,
+.review-form textarea,
+.approved-reviews-heading select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 11px;
+  border: 1px solid #dfe4df;
+  border-radius: 4px;
+  background: #fff;
+  color: #202b35;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.review-form textarea {
+  resize: vertical;
+}
+
+.review-form input:focus,
+.review-form textarea:focus,
+.approved-reviews-heading select:focus {
+  border-color: #17483d;
+  outline: 2px solid #17483d;
+  outline-offset: 1px;
+}
+
+.review-rating-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.review-rating-fieldset legend {
+  margin-bottom: 7px;
+  color: #39443f;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-rating-options {
+  display: flex;
+  gap: 4px;
+}
+
+.review-star-button {
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #a07845;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.review-star-button:focus-visible,
+.admin-review-actions button:focus-visible,
+.review-primary-button:focus-visible,
+.review-secondary-button:focus-visible {
+  outline: 2px solid #17483d;
+  outline-offset: 2px;
+}
+
+.review-form-error {
+  margin: 0;
+  font-size: 13px;
+}
+
+.review-form-actions,
+.admin-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.review-form-actions button,
+.admin-review-actions button {
+  min-height: 38px;
+  padding: 0 13px;
+  border: 1px solid #17483d;
+  border-radius: 4px;
+  background: #17483d;
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.review-form-actions button:hover,
+.admin-review-actions button:hover {
+  background: #246454;
+}
+
+.review-form-actions .review-cancel-button {
+  border-color: #dfe4df;
+  background: #fff;
+  color: #39443f;
+}
+
+.review-form-actions .review-cancel-button:hover {
+  background: #f4f6f2;
+}
+
+.review-form-actions button:disabled,
+.admin-review-actions button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.admin-review-actions .review-reject-button,
+.admin-review-actions .review-delete-button {
+  border-color: #ead9d5;
+  background: #fff;
+  color: #963b31;
+}
+
+.admin-review-actions .review-reject-button:hover,
+.admin-review-actions .review-delete-button:hover {
+  background: #fbf3f1;
+}
+
+.review-management-page {
+  min-height: 100vh;
+  padding-bottom: 40px;
+  background: #f7f8f5;
+}
+
+.review-management-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 7%;
+  background: #fff;
+  border-bottom: 1px solid #e8ebe6;
+}
+
+.review-management-header .package-page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.review-management-intro {
+  margin: 0 7%;
+  padding: 42px 0 30px;
+}
+
+.review-management-intro h1 {
+  margin: 8px 0;
+  color: #193c33;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 46px);
+}
+
+.review-management-intro > p {
+  margin: 0;
+  color: #77817b;
+  font-size: 15px;
+}
+
+.review-management-content {
+  margin-top: 0;
+}
+
+.review-context-warning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 14px;
+  border: 1px solid #ead9d5;
+  border-radius: 4px;
+  background: #fbf3f1;
+}
+
+.review-context-warning p {
+  margin: 0;
+  color: #963b31;
+  font-size: 13px;
+}
+
+.admin-review-card-header h2 {
+  font-size: 22px;
+}
+
+.admin-review-comment {
+  margin-bottom: 18px;
+}
+
+.admin-review-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 18px;
+}
+
+.admin-review-facts dt {
+  color: #77817b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.admin-review-facts dd {
+  margin: 4px 0 0;
+  color: #39443f;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.approved-reviews-section {
+  max-width: 1000px;
+  margin: 30px auto 36px;
+}
+
+.approved-reviews-heading {
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+.approved-reviews-heading .eyebrow {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.approved-reviews-heading h2 {
+  margin: 0;
+}
+
+.approved-reviews-heading label {
+  display: grid;
+  gap: 6px;
+  color: #59645e;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.approved-review-card h3 {
+  margin-bottom: 8px;
+}
+
+.approved-review-package {
+  color: #a07845;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .customer-reviews-section,
+  .review-management-content,
+  .approved-reviews-section {
+    margin-right: 5%;
+    margin-left: 5%;
+    padding: 20px;
+  }
+
+  .review-management-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-right: 5%;
+    padding-left: 5%;
+  }
+
+  .review-management-header .package-page-nav {
+    gap: 10px 14px;
+  }
+
+  .review-management-intro {
+    margin-right: 5%;
+    margin-left: 5%;
+  }
+
+  .customer-review-booking-heading,
+  .admin-review-card-header,
+  .approved-reviews-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .approved-reviews-heading label {
+    width: 100%;
+  }
+
+  .admin-review-facts {
+    grid-template-columns: 1fr;
+  }
+}
