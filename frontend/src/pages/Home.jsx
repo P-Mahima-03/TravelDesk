@@ -1,4 +1,5 @@
 
+import { useNavigate } from "react-router-dom";
 import "../styles/Home.css";
 
 const destinations = [
@@ -50,9 +51,12 @@ const packages = [
 ];
 
 function Home() {
+  const navigate = useNavigate();
   const handleSearch = (event) => {
     event.preventDefault();
-    alert("Destination search will be connected to the TravelDesk API soon!");
+    const form = event.currentTarget;
+    const params = new URLSearchParams({ q: form.querySelector("#destination").value, date: form.querySelector("#travel-date").value, travellers: form.querySelector("#travellers").value });
+    navigate(`/planner/explore?${params}`);
   };
 
   return (
@@ -67,6 +71,7 @@ function Home() {
           <a href="#home">Home</a>
           <a href="#destinations">Destinations</a>
           <a href="#packages">Packages</a>
+          <a href="/planner/explore">Trip planner</a>
           <a href="#services">Services</a>
           <a href="#about">About</a>
         </nav>
