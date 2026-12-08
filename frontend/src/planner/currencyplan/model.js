@@ -1,0 +1,1 @@
+export function calculate(a,b){if(a<0||b<=0)throw Error('Enter a nonnegative amount and positive exchange rate.');return [['Destination currency',(a*b).toFixed(2)],['Home currency',a.toFixed(2)],['Reverse exchange rate',(1/b).toFixed(6)],['Destination amount after estimated 3% fee',(a*b*.97).toFixed(2)]];}
