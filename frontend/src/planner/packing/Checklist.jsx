@@ -1,0 +1,1 @@
+export default function Checklist({items,onToggle,onRemove}){return items.length?<ul>{items.map(i=><li key={i.id}><label><input type="checkbox" checked={i.packed} onChange={()=>onToggle(i.id)}/> {i.name}</label><button onClick={()=>onRemove(i.id)}>Remove</button></li>)}</ul>:<p>Nothing in this list.</p>;}
