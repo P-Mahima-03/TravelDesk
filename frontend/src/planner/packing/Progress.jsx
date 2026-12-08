@@ -1,0 +1,1 @@
+export default function Progress({items}){const packed=items.filter(i=>i.packed).length;return <div><label htmlFor="packing-progress">{packed} of {items.length} packed</label><progress id="packing-progress" max={items.length||1} value={packed}/></div>;}
