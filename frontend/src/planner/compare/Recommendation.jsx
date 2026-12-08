@@ -1,0 +1,2 @@
+import {money} from '../storage';import {comparison} from './model';
+export default function Recommendation({trips,people}){if(trips.length<2)return null;const rows=comparison(trips,people);const lowest=rows.reduce((a,b)=>a.total<=b.total?a:b);const daily=rows.reduce((a,b)=>a.perDay<=b.perDay?a:b);return <aside><p>Lowest group estimate: {lowest.name} ({money(lowest.total)})</p><p>Lowest daily price per person: {daily.name} ({money(daily.perDay)})</p></aside>;}
