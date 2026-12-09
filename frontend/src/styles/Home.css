@@ -392,6 +392,11 @@
 }
 
 @media (max-width: 850px) {
+  .footer {
+    flex-direction: column;
+    text-align: center;
+  }
+
   .navbar {
     padding: 15px 5%;
     height: auto;
