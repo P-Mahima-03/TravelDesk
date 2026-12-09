@@ -130,7 +130,12 @@ function Home() {
 
               <div className="search-field">
                 <label htmlFor="travel-date">Travel date</label>
-                <input id="travel-date" type="date" required />
+                <input
+                  id="travel-date"
+                  name="travelDate"
+                  type="date"
+                  required
+                />
               </div>
 
               <div className="search-field">
