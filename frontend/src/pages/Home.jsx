@@ -270,7 +270,7 @@ function Home() {
           <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
         </Link>
-        <p>Explore. Discover. Experience.</p>
+        <p aria-label="TravelDesk tagline">Explore. Discover. Experience.</p>
         <small>© 2026 TravelDesk. All rights reserved.</small>
       </footer>
     </div>
