@@ -243,7 +243,7 @@ function Home() {
                 <h3>Curated journeys</h3>
                 <p>Travel experiences thoughtfully selected around your interests.</p>
               </article>
-              <article>
+              <article aria-label="Easy bookings service">
                 <span>02</span>
                 <h3>Easy bookings</h3>
                 <p>Plan your travel and manage your bookings in one place.</p>
