@@ -181,7 +181,11 @@ function Home() {
             ) : destinations.map((destination) => (
               <article className="destination-card" key={destination.id}>
                 {destination.imageUrl ? (
-                  <img src={destination.imageUrl} alt={destination.name} />
+                  <img
+                    src={destination.imageUrl}
+                    alt={destination.name}
+                    loading="lazy"
+                  />
                 ) : (
                   <div
                     className="destination-image-placeholder"
