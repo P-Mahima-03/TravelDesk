@@ -267,7 +267,7 @@ function Home() {
 
       <footer className="footer">
         <a href="/" className="brand">
-          <span className="brand-icon">✦</span>
+          <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
         </a>
         <p>Explore. Discover. Experience.</p>
