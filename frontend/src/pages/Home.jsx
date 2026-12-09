@@ -72,11 +72,11 @@ function Home() {
     <div className="travel-home">
       <header className="navbar">
         <a href="/" className="brand">
-          <span className="brand-icon">✦</span>
+          <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
         </a>
 
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Main navigation">
           <a href="#home">Home</a>
           <Link to="/destinations">Destinations</Link>
           <Link to="/packages">Packages</Link>
@@ -95,8 +95,8 @@ function Home() {
             </button>
           ) : (
             <>
-              <a href="/login" className="login-link">Log in</a>
-              <a href="/register" className="nav-button">Sign up</a>
+              <Link to="/login" className="login-link">Log in</Link>
+              <Link to="/register" className="nav-button">Sign up</Link>
             </>
           )}
         </div>
@@ -122,6 +122,7 @@ function Home() {
                 <input
                   id="destination"
                   name="destination"
+                  autoComplete="off"
                   type="text"
                   placeholder="Where do you want to go?"
                   required
@@ -130,12 +131,17 @@ function Home() {
 
               <div className="search-field">
                 <label htmlFor="travel-date">Travel date</label>
-                <input id="travel-date" type="date" required />
+                <input
+                  id="travel-date"
+                  name="travelDate"
+                  type="date"
+                  required
+                />
               </div>
 
               <div className="search-field">
                 <label htmlFor="travellers">Travellers</label>
-                <select id="travellers">
+                <select id="travellers" name="travellers">
                   <option>1 Traveller</option>
                   <option>2 Travellers</option>
                   <option>3 Travellers</option>
@@ -175,7 +181,12 @@ function Home() {
             ) : destinations.map((destination) => (
               <article className="destination-card" key={destination.id}>
                 {destination.imageUrl ? (
-                  <img src={destination.imageUrl} alt={destination.name} />
+                  <img
+                    src={destination.imageUrl}
+                    alt={destination.name}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 ) : (
                   <div
                     className="destination-image-placeholder"
@@ -207,7 +218,7 @@ function Home() {
           <div className="package-grid">
             {packages.map((item) => (
               <article className="package-card" key={item.name}>
-                <img src={item.image} alt={item.name} />
+                <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                 <div className="package-info">
                   <span className="package-duration">{item.duration}</span>
                   <h3>{item.name}</h3>
@@ -227,17 +238,17 @@ function Home() {
             <h2>Every detail, taken care of.</h2>
 
             <div className="service-grid">
-              <article>
+              <article aria-label="Curated journeys service">
                 <span>01</span>
                 <h3>Curated journeys</h3>
                 <p>Travel experiences thoughtfully selected around your interests.</p>
               </article>
-              <article>
+              <article aria-label="Easy bookings service">
                 <span>02</span>
                 <h3>Easy bookings</h3>
                 <p>Plan your travel and manage your bookings in one place.</p>
               </article>
-              <article>
+              <article aria-label="Travel support service">
                 <span>03</span>
                 <h3>Travel support</h3>
                 <p>Get assistance when you need help with your journey.</p>
@@ -246,7 +257,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="about-section" id="about">
+        <section className="about-section" id="about" aria-label="About TravelDesk">
           <span className="eyebrow">LET'S MAKE MEMORIES</span>
           <h2>The world is waiting. Where will you go?</h2>
           <p>Start planning your next unforgettable journey with TravelDesk.</p>
@@ -255,12 +266,12 @@ function Home() {
       </main>
 
       <footer className="footer">
-        <a href="/" className="brand">
-          <span className="brand-icon">✦</span>
+        <Link to="/" className="brand">
+          <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
-        </a>
-        <p>Explore. Discover. Experience.</p>
-        <span>© 2026 TravelDesk. All rights reserved.</span>
+        </Link>
+        <p aria-label="TravelDesk tagline">Explore. Discover. Experience.</p>
+        <small>© 2026 TravelDesk. All rights reserved.</small>
       </footer>
     </div>
   );
