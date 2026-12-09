@@ -76,7 +76,7 @@ function Home() {
           TravelDesk
         </a>
 
-        <nav className="nav-links">
+        <nav className="nav-links" aria-label="Main navigation">
           <a href="#home">Home</a>
           <Link to="/destinations">Destinations</Link>
           <Link to="/packages">Packages</Link>
