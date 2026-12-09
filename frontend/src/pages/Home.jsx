@@ -185,6 +185,7 @@ function Home() {
                     src={destination.imageUrl}
                     alt={destination.name}
                     loading="lazy"
+                    decoding="async"
                   />
                 ) : (
                   <div
