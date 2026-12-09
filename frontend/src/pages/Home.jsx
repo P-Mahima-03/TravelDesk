@@ -248,7 +248,7 @@ function Home() {
                 <h3>Easy bookings</h3>
                 <p>Plan your travel and manage your bookings in one place.</p>
               </article>
-              <article>
+              <article aria-label="Travel support service">
                 <span>03</span>
                 <h3>Travel support</h3>
                 <p>Get assistance when you need help with your journey.</p>
