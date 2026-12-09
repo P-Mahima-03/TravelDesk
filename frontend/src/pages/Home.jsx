@@ -140,7 +140,7 @@ function Home() {
 
               <div className="search-field">
                 <label htmlFor="travellers">Travellers</label>
-                <select id="travellers">
+                <select id="travellers" name="travellers">
                   <option>1 Traveller</option>
                   <option>2 Travellers</option>
                   <option>3 Travellers</option>
