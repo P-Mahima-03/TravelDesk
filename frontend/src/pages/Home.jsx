@@ -266,10 +266,10 @@ function Home() {
       </main>
 
       <footer className="footer">
-        <a href="/" className="brand">
+        <Link to="/" className="brand">
           <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
-        </a>
+        </Link>
         <p>Explore. Discover. Experience.</p>
         <span>© 2026 TravelDesk. All rights reserved.</span>
       </footer>
