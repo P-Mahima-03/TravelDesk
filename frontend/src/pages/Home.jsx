@@ -257,7 +257,7 @@ function Home() {
           </div>
         </section>
 
-        <section className="about-section" id="about">
+        <section className="about-section" id="about" aria-label="About TravelDesk">
           <span className="eyebrow">LET'S MAKE MEMORIES</span>
           <h2>The world is waiting. Where will you go?</h2>
           <p>Start planning your next unforgettable journey with TravelDesk.</p>
