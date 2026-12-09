@@ -95,8 +95,8 @@ function Home() {
             </button>
           ) : (
             <>
-              <a href="/login" className="login-link">Log in</a>
-              <a href="/register" className="nav-button">Sign up</a>
+              <Link to="/login" className="login-link">Log in</Link>
+              <Link to="/register" className="nav-button">Sign up</Link>
             </>
           )}
         </div>
