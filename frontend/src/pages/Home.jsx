@@ -271,7 +271,7 @@ function Home() {
           TravelDesk
         </Link>
         <p>Explore. Discover. Experience.</p>
-        <span>© 2026 TravelDesk. All rights reserved.</span>
+        <small>© 2026 TravelDesk. All rights reserved.</small>
       </footer>
     </div>
   );
