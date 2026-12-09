@@ -218,7 +218,7 @@ function Home() {
           <div className="package-grid">
             {packages.map((item) => (
               <article className="package-card" key={item.name}>
-                <img src={item.image} alt={item.name} loading="lazy" />
+                <img src={item.image} alt={item.name} loading="lazy" decoding="async" />
                 <div className="package-info">
                   <span className="package-duration">{item.duration}</span>
                   <h3>{item.name}</h3>
