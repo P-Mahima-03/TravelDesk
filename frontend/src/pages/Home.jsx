@@ -238,7 +238,7 @@ function Home() {
             <h2>Every detail, taken care of.</h2>
 
             <div className="service-grid">
-              <article>
+              <article aria-label="Curated journeys service">
                 <span>01</span>
                 <h3>Curated journeys</h3>
                 <p>Travel experiences thoughtfully selected around your interests.</p>
