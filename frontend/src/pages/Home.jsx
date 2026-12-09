@@ -122,6 +122,7 @@ function Home() {
                 <input
                   id="destination"
                   name="destination"
+                  autoComplete="off"
                   type="text"
                   placeholder="Where do you want to go?"
                   required
