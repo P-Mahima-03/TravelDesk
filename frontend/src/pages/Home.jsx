@@ -72,7 +72,7 @@ function Home() {
     <div className="travel-home">
       <header className="navbar">
         <a href="/" className="brand">
-          <span className="brand-icon">✦</span>
+          <span className="brand-icon" aria-hidden="true">✦</span>
           TravelDesk
         </a>
 
