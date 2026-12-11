@@ -1,0 +1,12 @@
+ .estimate-workspace { display: grid; gap: 16px; }
+.estimate-workspace h2, .estimate-workspace p { margin: 0; }
+.estimate-workspace .estimate-inputs, .estimate-workspace .estimate-output { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; align-items: end; }
+.estimate-workspace label { display: grid; gap: 6px; font-weight: 600; }
+.estimate-workspace input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #a8bdb8; border-radius: 6px; color: #173b38; background: white; }
+.estimate-workspace button { padding: 10px 14px; border: 1px solid #17665d; border-radius: 6px; background: #17665d; color: white; cursor: pointer; }
+.estimate-workspace .estimate-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+.estimate-workspace .estimate-presets button { background: white; color: #17665d; }
+.estimate-workspace :is(button,input):focus-visible { outline: 3px solid #e7a94b; outline-offset: 2px; }
+.estimate-workspace .estimate-output div { padding: 14px; border-radius: 8px; background: #eef6f3; overflow-wrap: anywhere; }
+.estimate-workspace dd { margin: 8px 0 0; font-size: 1.2rem; font-weight: 700; }
+.estimate-workspace aside { padding: 16px; border-left: 4px solid #17665d; background: #f2f7f5; }
